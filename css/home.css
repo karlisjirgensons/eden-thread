@@ -1,0 +1,76 @@
+/* Welcome */
+.welcome {
+  min-height: 768px;
+  padding: 98px 24px;
+  background: var(--teal);
+  color: var(--cream);
+}
+.welcome h2 { font-size: clamp(42px, 9vw, 67.3px); line-height: 1.2; }
+.columns {
+  max-width: 1071px;
+  margin: 74px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 49px;
+  font-weight: 300;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.columns ul { list-style: none; padding: 0; }
+.columns li { position: relative; margin-top: 10px; padding-left: 32px; }
+.columns li::before {
+  position: absolute;
+  left: 4px;
+  font-weight: 400;
+  color: var(--sky);
+}
+.minus li::before { content: "\2212"; }
+.plus li::before { content: "+"; }
+
+/* About */
+.about {
+  position: relative;
+  min-height: 768px;
+  padding: 144px 24px 160px;
+  overflow: hidden;
+}
+.about-text { position: relative; max-width: 786px; margin: 0 auto; }
+.about h2 {
+  max-width: 600px;
+  margin: 0 auto 60px;
+  text-wrap: wrap;
+  font-size: clamp(34px, 7vw, 45.3px);
+  line-height: 1.22;
+}
+.about p, .about li { letter-spacing: .06em; text-transform: uppercase; }
+.about ol { padding-left: 1.7em; }
+
+.cloud {
+  position: absolute;
+  width: 717px;
+  height: auto;
+  will-change: transform; /* the graphics card moves it, so no pixel jumps */
+  animation: drift 20s ease-in-out infinite alternate;
+}
+.cloud-left { top: -69px; left: -199px; }
+.cloud-right { bottom: -219px; right: -34px; animation-direction: alternate-reverse; }
+.cloud-back { width: 1223px; bottom: -320px; right: -736px; }
+@keyframes drift {
+  from { transform: translate3d(-60px, 0, 0); }
+  to { transform: translate3d(60px, 0, 0); }
+}
+
+@media (max-width: 800px) {
+  .welcome, .about { min-height: 0; }
+  .welcome { padding-block: 72px; }
+  .columns { grid-template-columns: 1fr; margin-top: 48px; }
+  .about { padding: 150px 24px 200px; }
+  .cloud { width: 420px; }
+  .cloud-left { top: -40px; left: -140px; }
+  .cloud-right { bottom: -70px; right: -120px; }
+  .cloud-back { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud { animation: none; }
+}

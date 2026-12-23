@@ -1,0 +1,40 @@
+/* Free fonts (SIL Open Font License): Instrument Serif and Outfit */
+@font-face {
+  font-family: "Heading";
+  src: url("../assets/fonts/heading.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Body";
+  src: url("../assets/fonts/body.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --teal: #32677d;
+  --sky: #9dd3ff;
+  --cream: #fffcfa;
+  --mist: #dbe6f1;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font: 400 20px/1.5 "Body", "Segoe UI", Arial, sans-serif;
+  color: var(--teal);
+  background: #fff;
+}
+
+h1, h2 {
+  font-family: "Heading", Georgia, serif;
+  font-weight: 400;
+  text-align: center;
+  text-wrap: balance;
+}
+
+a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+@media (max-width: 800px) {
+  body { font-size: 17px; }
+}
